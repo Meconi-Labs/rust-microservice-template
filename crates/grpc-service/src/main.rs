@@ -45,12 +45,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
         .init();
 
-    let addr = "0.0.0.0:50051".parse()?;
+    let port = std::env::var("GRPC_PORT").unwrap_or_else(|_| "50051".to_string());
+    let addr = format!("0.0.0.0:{port}").parse()?;
     tracing::info!("grpc-service listening on {addr}");
 
     Server::builder()
         .add_service(CoreServiceServer::new(CoreServiceImpl))
-        .serve(addr)
+        .serve_with_shutdown(addr, async {
+            let _ = tokio::signal::ctrl_c().await;
+            tracing::info!("grpc-service shutting down");
+        })
         .await?;
 
     Ok(())
