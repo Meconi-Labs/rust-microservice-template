@@ -1,0 +1,22 @@
+[workspace]
+members = [
+    "crates/proto",
+    "crates/http-service",
+    "crates/grpc-service",
+]
+resolver = "2"
+
+[workspace.dependencies]
+rust_hax_lean_template = { git = "https://github.com/Meconi-Labs/rust-hax-lean-template" }
+tokio = { version = "1", features = ["full"] }
+prost = "0.13"
+tonic = "0.12"
+tonic-build = "0.12"
+axum = "0.8"
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "request-id"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bytes = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package meconi.service.v1;
+
+service CoreService {
+  rpc Clamp (ClampRequest) returns (ClampResponse);
+  rpc SaturatingAdd (SaturatingAddRequest) returns (SaturatingAddResponse);
+}
+
+message ClampRequest {
+  uint32 value = 1;
+  uint32 min = 2;
+  uint32 max = 3;
+}
+
+message ClampResponse {
+  uint32 result = 1;
+}
+
+message SaturatingAddRequest {
+  uint32 a = 1;
+  uint32 b = 2;
+}
+
+message SaturatingAddResponse {
+  uint32 result = 1;
+}
