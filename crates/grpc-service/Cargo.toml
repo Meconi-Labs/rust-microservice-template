@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-rust_hax_lean_template = { workspace = true }
+service_core = { path = "../core" }
 service_proto = { path = "../proto" }
 tokio = { workspace = true }
 tonic = { workspace = true }

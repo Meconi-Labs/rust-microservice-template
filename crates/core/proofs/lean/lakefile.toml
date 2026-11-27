@@ -1,0 +1,13 @@
+name = "ServiceCore"
+version = "0.1.0"
+defaultTargets = ["ServiceCore"]
+
+[[lean_lib]]
+name = "ServiceCore"
+roots = ["Proofs"]
+
+[[require]]
+name = "Hax"
+git = "https://github.com/cryspen/hax"
+rev = "main"
+subDir = "hax-lib/proof-libs/lean"

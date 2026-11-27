@@ -311,7 +311,7 @@ dependencies = [
 name = "grpc-service"
 version = "0.1.0"
 dependencies = [
- "rust_hax_lean_template",
+ "service_core",
  "service_proto",
  "tokio",
  "tonic",
@@ -429,9 +429,9 @@ dependencies = [
  "axum 0.8.9",
  "bytes",
  "prost",
- "rust_hax_lean_template",
  "serde",
  "serde_json",
+ "service_core",
  "service_proto",
  "tokio",
  "tower 0.5.3",
@@ -1006,6 +1006,14 @@ dependencies = [
  "itoa",
  "ryu",
  "serde",
+]
+
+[[package]]
+name = "service_core"
+version = "0.1.0"
+dependencies = [
+ "hax-lib",
+ "rust_hax_lean_template",
 ]
 
 [[package]]

@@ -7,14 +7,17 @@ A Cargo workspace template for Rust microservices with both **HTTP (Axum + JSON/
 ```text
 .
 ├── Cargo.toml                     # Workspace root + shared dependencies
-├── justfile                       # `test`, `run-http`, `run-grpc`, `check`
+├── justfile                       # `test`, `extract`, `verify`, `run-http`, `run-grpc`, `check`
 ├── proto/
 │   └── service.proto              # Shared Protobuf messages & gRPC service contract
 └── crates/
+    ├── core/                      # Pure microservice domain logic + Hax/Lean 4 proofs
     ├── proto/                     # Generated prost/tonic types (`service_proto`)
     ├── http-service/              # Axum REST/Protobuf microservice (port 8080)
     └── grpc-service/              # Tonic gRPC microservice (port 50051)
 ```
+
+> **Where to put code you want verified with Lean 4:** Put pure domain logic and `#[hax_lib::...]` contracts in `crates/core/src/lib.rs`, and theorems in `crates/core/proofs/lean/Proofs.lean`. Keep all I/O (HTTP, gRPC, DB) in `http-service` / `grpc-service`.
 
 ## Prerequisites
 

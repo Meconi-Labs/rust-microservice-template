@@ -77,7 +77,7 @@ async fn clamp(headers: HeaderMap, body: Bytes) -> Response {
             .into_response();
     }
 
-    let result = rust_hax_lean_template::clamp_u32(value, min, max);
+    let result = service_core::clamp_value(value, min, max);
 
     if use_proto {
         let payload = ClampResponse { result }.encode_to_vec();
@@ -102,7 +102,7 @@ async fn saturating_add(headers: HeaderMap, body: Bytes) -> Response {
         }
     };
 
-    let result = rust_hax_lean_template::saturating_add_u32(a, b);
+    let result = service_core::add_saturating(a, b);
 
     if use_proto {
         let payload = SaturatingAddResponse { result }.encode_to_vec();

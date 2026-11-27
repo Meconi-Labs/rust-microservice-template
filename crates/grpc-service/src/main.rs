@@ -22,7 +22,7 @@ impl CoreService for CoreServiceImpl {
             ));
         }
 
-        let result = rust_hax_lean_template::clamp_u32(req.value, req.min, req.max);
+        let result = service_core::clamp_value(req.value, req.min, req.max);
         Ok(Response::new(ClampResponse { result }))
     }
 
@@ -31,7 +31,7 @@ impl CoreService for CoreServiceImpl {
         request: Request<SaturatingAddRequest>,
     ) -> Result<Response<SaturatingAddResponse>, Status> {
         let req = request.into_inner();
-        let result = rust_hax_lean_template::saturating_add_u32(req.a, req.b);
+        let result = service_core::add_saturating(req.a, req.b);
         Ok(Response::new(SaturatingAddResponse { result }))
     }
 }

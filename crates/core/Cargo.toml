@@ -1,0 +1,8 @@
+[package]
+name = "service_core"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hax-lib = { git = "https://github.com/cryspen/hax" }
+rust_hax_lean_template = { workspace = true }

@@ -4,6 +4,14 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 test:
     cargo test --workspace
 
+# Extract `crates/core` to Lean 4 using Hax
+extract:
+    cd crates/core && cargo hax into lean
+
+# Verify `crates/core` Lean 4 proofs
+verify:
+    cd crates/core/proofs/lean && lake build
+
 # Run the Axum HTTP microservice (port 8080)
 run-http:
     cargo run -p http-service

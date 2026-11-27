@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "crates/core",
     "crates/proto",
     "crates/http-service",
     "crates/grpc-service",
